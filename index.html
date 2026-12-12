@@ -313,9 +313,9 @@
         <div class="sm:col-span-2">
           <label for="deliveryOption" class="block text-xs font-bold text-slate-300 mb-1.5">طريقة الاستلام المفضلة</label>
           <select id="deliveryOption" class="w-full px-4 py-3 rounded-xl bg-white text-slate-900 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brandOrange">
-            <option value="استلام ومعاينة في فرع المقابلين">استلام ومعاينة في فرع المقابلين</option>
+            <option value="توصيل إلى العنوان مع معاينة 15 دقيقة قبل الدفع" selected>توصيل إلى العنوان مع معاينة 15 دقيقة قبل الدفع</option>
             <option value="استلام ومعاينة في فرع شارع الجامعة الأردنية">استلام ومعاينة في فرع شارع الجامعة الأردنية</option>
-            <option value="توصيل إلى العنوان مع معاينة 15 دقيقة قبل الدفع">توصيل إلى العنوان مع معاينة 15 دقيقة قبل الدفع</option>
+            <option value="استلام ومعاينة في فرع المقابلين">استلام ومعاينة في فرع المقابلين</option>
           </select>
         </div>
         <div class="sm:col-span-2 pt-2">
@@ -419,8 +419,14 @@
         <button type="button" id="closeModalBtn" class="text-slate-500 hover:text-navy font-black text-xl leading-none px-2 py-1" aria-label="إغلاق">×</button>
       </div>
       <div class="p-6 space-y-5">
-        <div class="bg-slate-100 rounded-2xl overflow-hidden flex items-center justify-center max-h-72">
-          <img id="modalImage" src="" alt="" class="max-h-72 w-auto object-contain" />
+        <div class="space-y-2.5">
+          <div id="modalGalleryStage" class="relative bg-slate-100 rounded-2xl overflow-hidden flex items-center justify-center h-72 sm:h-80 select-none">
+            <img id="modalImage" src="" alt="" class="max-h-72 sm:max-h-80 w-auto object-contain transition-opacity duration-200" />
+            <button type="button" id="modalPrevImg" aria-label="الصورة السابقة" class="hidden absolute right-3 top-1/2 -translate-y-1/2 bg-navy/75 hover:bg-navy text-white w-9 h-9 rounded-full flex items-center justify-center shadow-lg transition text-lg font-black">‹</button>
+            <button type="button" id="modalNextImg" aria-label="الصورة التالية" class="hidden absolute left-3 top-1/2 -translate-y-1/2 bg-navy/75 hover:bg-navy text-white w-9 h-9 rounded-full flex items-center justify-center shadow-lg transition text-lg font-black">›</button>
+            <span id="modalImageCounter" class="hidden absolute bottom-3 left-3 bg-navy/80 text-white text-xs font-extrabold px-2.5 py-1 rounded-full">1 / 1</span>
+          </div>
+          <div id="modalThumbs" class="hidden flex items-center gap-2 overflow-x-auto pb-1"></div>
         </div>
         <div class="flex flex-wrap items-start justify-between gap-3">
           <div>
@@ -435,6 +441,16 @@
           <div><strong class="text-navy">الهدايا:</strong> <span id="modalGifts"></span></div>
           <div><strong class="text-navy">الفحص:</strong> معاينة 15 دقيقة قبل الدفع</div>
           <div><strong class="text-navy">الدفع:</strong> كاش عند الاستلام</div>
+        </div>
+        <div class="flex items-center justify-between gap-2 bg-orange-50/80 border border-brandOrange/25 rounded-2xl px-4 py-2.5 text-xs sm:text-sm">
+          <div class="flex items-center gap-2 text-navy font-bold">
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
+            <span>يشاهد هذا الجهاز الآن:</span>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span id="modalViewerCount" class="inline-flex items-center justify-center min-w-[2.25rem] px-2.5 py-1 rounded-lg bg-navy text-white font-black text-sm tabular-nums shadow-sm border border-navy-light">14</span>
+            <span class="font-bold text-navy text-xs sm:text-sm">عملاء</span>
+          </div>
         </div>
         <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2">
           <div class="flex items-center justify-between gap-2">
@@ -462,227 +478,629 @@
 
   <script>
     let LAPTOPS = [
-      {
-        id: 'LAP-ASUS-TUF',
-        brand: 'Asus',
-        price: 520,
-        warranty: '6 شهور كفالة خطية',
-        gifts: 'شنطة + ماوس هدية',
-        title: 'ASUS TUF Gaming - Ryzen 7 4800H - GTX 1660 Ti 6GB - رام 16GB - شاشة 144Hz',
-        description: 'مناسب لـ: الألعاب الثقيلة والجيمنج (FC 25 وغيرها)، المونتاج، الهندسة، والرندر الاحترافي. لابتوب ASUS TUF Gaming بحالة الوكالة، معالج AMD Ryzen 7 4800H ثماني النواة، كرت شاشة منفصل NVIDIA GTX 1660 Ti 6GB، رام 16GB، تخزين مزدوج 512GB SSD + 1TB HDD، شاشة 144Hz، كيبورد RGB. كفالة خطية 6 شهور، معاينة 15 دقيقة قبل الدفع، وتوصيل مجاني مع شنطة وماوس هدية.',
-        image: 'https://lh3.googleusercontent.com/d/10Ppsfnl_AYQs08AyyWAV9CkvCm7K7s00=w800',
-        tags: ['جيمنج', 'تصميم', 'برمجة']
-      },
-      {
-        id: 'LAP-5420',
-        brand: 'Dell',
-        price: 350,
-        warranty: '6 شهور كفالة خطية',
-        gifts: 'شنطة + ماوس هدية',
-        title: 'Dell Latitude 5420 - Core i7 جيل 11 - رام 16GB - هارد 512GB SSD',
-        description: 'مناسب لـ: البرمجة، الهندسة، تحليل البيانات، التصميم الجرافيكي، وتعدد المهام الثقيلة. لابتوب Dell Latitude 5420 بحالة ممتازة، معالج Core i7 الجيل 11، رام 16GB، تخزين 512GB SSD، شاشة Full HD، كرت Intel Iris Xe، ويندوز 11. كفالة خطية 6 شهور ومعاينة 15 دقيقة قبل الدفع.',
-        image: 'https://lh3.googleusercontent.com/d/1GGHEzCGhMWIBd0aiR9TiylU0zBQ7pOeZ=w800',
-        tags: ['برمجة', 'تصميم', 'جامعات']
-      },
-      {
-        id: 'LAP-5520-I7',
-        brand: 'Dell',
-        price: 349,
-        warranty: '6 شهور كفالة خطية',
-        gifts: 'شنطة + ماوس هدية',
-        title: 'Dell Latitude 5520 - Core i7 جيل 11 - شاشة 15.6 بوصة',
-        description: 'مناسب لـ: المحاسبة، البرمجة، طلاب الجامعات، والعمل المكتبي بشاشة كبيرة 15.6 بوصة. لابتوب Dell Latitude 5520، معالج Core i7-1185G7 الجيل 11، رام 8GB قابلة للتطوير، تخزين 256GB SSD، كرت Intel Iris Xe. كفالة خطية 6 شهور ومعاينة 15 دقيقة قبل الدفع.',
-        image: 'https://lh3.googleusercontent.com/d/1IJdh5xfjCBUu2J1l6tC_vkacOygDF_PV=w800',
-        tags: ['محاسبة', 'برمجة', 'جامعات']
-      },
-      {
-        id: 'LAP-7410',
-        brand: 'Dell',
-        price: 330,
-        warranty: '6 شهور كفالة خطية',
-        gifts: 'شنطة + ماوس هدية',
-        title: 'Dell Latitude 7410 2-in-1 لمس 360° - Core i7 جيل 10 - رام 16GB',
-        description: 'مناسب لـ: طلاب الجامعات، العروض التقديمية، القراءة والملاحظات، والعمل الإداري والتنقل. لابتوب Dell Latitude 7410 2-in-1 يلتف 360 درجة، معالج Core i7 الجيل 10، رام 16GB، تخزين 256GB SSD، شاشة Full HD لمس. توصيل مجاني، كفالة خطية 6 شهور ومعاينة 15 دقيقة قبل الدفع.',
-        image: 'https://lh3.googleusercontent.com/d/1OqMlNmp1gjWLkBPrmhkTjPQMMvRlJQUC=w800',
-        tags: ['جامعات', 'لمس']
-      },
-      {
-        id: 'LAP-7430',
-        brand: 'Dell',
-        price: 300,
-        warranty: '6 شهور كفالة خطية',
-        gifts: 'شنطة + ماوس هدية',
-        title: 'Dell Latitude 7430 2-in-1 لمس 360° - Core i5 جيل 11 - رام 16GB',
-        description: 'مناسب لـ: طلاب الجامعات، رجال الأعمال، التنقل اليومي، والدراسة التفاعلية بشاشة لمس 360 درجة. لابتوب Dell Latitude 7430 2-in-1 أنيق، معالج Core i5-1145G7 الجيل 11، رام 16GB، تخزين 256GB SSD، شاشة 14 بوصة لمس. كفالة خطية 6 شهور ومعاينة 15 دقيقة قبل الدفع.',
-        image: 'https://lh3.googleusercontent.com/d/1qQMSoOvbSdO9SaJHh_VCx-BPSTsTkGxk=w800',
-        tags: ['جامعات', 'لمس']
-      },
-      {
-        id: 'LAP-5320',
-        brand: 'Dell',
-        price: 289,
-        warranty: '6 شهور كفالة خطية',
-        gifts: 'شنطة + ماوس هدية',
-        title: 'Dell Latitude 5320 لمس - Core i5 جيل 11 - رام 16GB',
-        description: 'مناسب لـ: طلاب الجامعات، الشغل عن بُعد، البرمجة الخفيفة، والتنقل اليومي بوزن خفيف جداً. لابتوب Dell Latitude 5320، معالج Core i5-1145G7 الجيل 11، رام 16GB، تخزين 256GB SSD، شاشة 13.3 بوصة لمس. كفالة خطية 6 شهور ومعاينة 15 دقيقة قبل الدفع.',
-        image: 'https://lh3.googleusercontent.com/d/1CSRp6QFWls1Mci0s0qa0jd4pZOWv9ZEz=w800',
-        tags: ['جامعات', 'برمجة', 'لمس']
-      },
-      {
-        id: 'LAP-5520-I5',
-        brand: 'Dell',
-        price: 289,
-        warranty: '6 شهور كفالة خطية',
-        gifts: 'شنطة + ماوس هدية',
-        title: 'Dell Latitude 5520 - Core i5 جيل 11 - شاشة 15.6 بوصة',
-        description: 'مناسب لـ: المحاسبة، الإكسل والأوفيس، الدراسة الجامعية، والعمل المكتبي بشاشة واسعة 15.6 بوصة. لابتوب Dell Latitude 5520، معالج Core i5-1145G7 الجيل 11، رام 8GB، تخزين 256GB SSD. كفالة خطية 6 شهور ومعاينة 15 دقيقة قبل الدفع.',
-        image: 'https://lh3.googleusercontent.com/d/1Btky-OEtzOq9BHiMLI3Q4Nna6JYP1Lxi=w800',
-        tags: ['محاسبة', 'جامعات']
-      },
-      {
-        id: 'LAP-HP15-13',
-        brand: 'HP',
-        price: 280,
-        warranty: '6 شهور كفالة خطية',
-        gifts: 'شنطة + ماوس هدية',
-        title: 'HP Notebook 15 - Core i3 جيل 13 - شاشة 15.6 بوصة',
-        description: 'مناسب لـ: الدراسة الجامعية، الأوفيس، التصفح السريع، والعمل اليومي بمعالج حديث جداً. لابتوب HP Notebook 15، معالج Core i3-1315U الجيل 13، رام 8GB، تخزين 256GB SSD، شاشة 15.6 بوصة. كفالة خطية 6 شهور ومعاينة 15 دقيقة قبل الدفع.',
-        image: 'https://lh3.googleusercontent.com/d/1LXGS-bTjlWfchbVUC86CN4vMqzvr9cEp=w800',
-        tags: ['جامعات', 'محاسبة']
-      },
-      {
-        id: 'LAP-TP-TOUCH',
-        brand: 'Lenovo',
-        price: 270,
-        warranty: '6 شهور كفالة خطية',
-        gifts: 'شنطة + ماوس هدية',
-        title: 'Lenovo ThinkPad لمس - Core i7 جيل 8 - رام 16GB - هارد 512GB SSD',
-        description: 'مناسب لـ: البرمجة، إدارة الأعمال، تعدد المهام، والعمل لساعات طويلة بمتانة عالية. لابتوب Lenovo ThinkPad لمس، معالج Core i7 الجيل 8، رام 16GB، تخزين 512GB SSD، شاشة Full HD لمس. كفالة خطية 6 شهور ومعاينة 15 دقيقة قبل الدفع.',
-        image: 'https://lh3.googleusercontent.com/d/1WkPzssmFu_-9ZHMJdSYpZpUccgK941ZB=w800',
-        tags: ['برمجة', 'لمس']
-      },
-      {
-        id: 'LAP-T490',
-        brand: 'Lenovo',
-        price: 250,
-        warranty: '6 شهور كفالة خطية',
-        gifts: 'شنطة + ماوس هدية',
-        title: 'Lenovo ThinkPad T490 - Core i7 جيل 8 - كرت شاشة NVIDIA 2GB - شاشة 15.6 بوصة',
-        description: 'مناسب لـ: التصميم الجرافيكي الخفيف، البرمجة، الهندسة، طلاب الجامعات، والأعمال اللي بتحتاج كرت شاشة منفصل. لابتوب Lenovo ThinkPad T490 بحالة الوكالة، معالج Core i7 الجيل 8، كرتين شاشة (Intel + NVIDIA GeForce 2GB منفصل)، رام 8GB، تخزين 256GB SSD سريع، شاشة 15.6 بوصة، ويندوز 11. كفالة خطية 6 شهور، معاينة 15 دقيقة قبل الدفع، وتوصيل مجاني مع شنطة وماوس هدية.',
-        image: 'https://lh3.googleusercontent.com/d/1X5f3D7O7q802wgGSqybfvcDY4BtafRQB=w800',
-        tags: ['تصميم', 'برمجة', 'جامعات']
-      },
-      {
-        id: 'LAP-TECNO-T1',
-        brand: 'Tecno',
-        price: 245,
-        warranty: '6 شهور كفالة خطية',
-        gifts: 'شنطة + سماعات هدية',
-        title: 'Tecno MegaBook T1 - Core i5 جيل 10 - رام 12GB - هارد 512GB SSD',
-        description: 'مناسب لـ: طلاب الجامعات، الشغل المكتبي، تخزين ملفات كبيرة، والمشاهدة بتصميم نحيف وأنيق. لابتوب Tecno MegaBook T1، معالج Core i5-1035G1 الجيل 10، رام 12GB، تخزين 512GB SSD. كفالة خطية 6 شهور ومعاينة 15 دقيقة قبل الدفع.',
-        image: 'https://lh3.googleusercontent.com/d/1_hXvGGbDWy1vHVJglSFEh5SVT5j4oWxB=w800',
-        tags: ['جامعات', 'محاسبة']
-      },
-      {
-        id: 'LAP-INSP-AMD',
-        brand: 'Dell',
-        price: 245,
-        warranty: '6 شهور كفالة خطية',
-        gifts: 'شنطة + ماوس هدية',
-        title: 'Dell Inspiron 15 - Core i7 جيل 7 - كرت شاشة AMD 2GB',
-        description: 'مناسب لـ: التصميم الجرافيكي الخفيف، الأوتوكاد والمونتاج الخفيف، وتخزين ملفات ضخمة. لابتوب Dell Inspiron، معالج Core i7-7500U، كرت شاشة منفصل AMD 2GB، رام 8GB، تخزين مزدوج 256GB SSD + 1TB HDD، شاشة 15.6 بوصة. كفالة خطية 6 شهور ومعاينة 15 دقيقة قبل الدفع.',
-        image: 'https://lh3.googleusercontent.com/d/12oHutwcpMsPvARZBOiHEz1tNXxr44rMW=w800',
-        tags: ['تصميم', 'جامعات']
-      },
-      {
-        id: 'LAP-HP430G3',
-        brand: 'HP',
-        price: 245,
-        warranty: '6 شهور كفالة خطية',
-        gifts: 'شنطة + ماوس هدية',
-        title: 'HP ProBook 430 G3 - Core i7 جيل 6 - هارد 512GB SSD',
-        description: 'مناسب لـ: الدراسة الجامعية، الأعمال الإدارية، وتخزين ملفات كثيرة بسرعة عالية. لابتوب HP ProBook 430 G3، معالج Core i7 الجيل 6، رام 8GB، تخزين 512GB SSD. كفالة خطية 6 شهور ومعاينة 15 دقيقة قبل الدفع.',
-        image: 'https://lh3.googleusercontent.com/d/1UkCmS5JrwMkrCbZ4Q9QK1pWaNECvUvTc=w800',
-        tags: ['جامعات', 'محاسبة']
-      },
-      {
-        id: 'LAP-HP-PRO11',
-        brand: 'HP',
-        price: 240,
-        warranty: '6 شهور كفالة خطية',
-        gifts: 'شنطة + ماوس هدية',
-        title: 'HP ProBook - Core i5 جيل 11 - كرت شاشة Intel Iris Xe',
-        description: 'مناسب لـ: طلاب الجامعات، المحاسبة، الأوفيس، والعمل اليومي بأداء حديث وسعر اقتصادي. لابتوب HP ProBook، معالج Core i5-1145G7 الجيل 11، كرت Intel Iris Xe، رام 8GB، تخزين 256GB SSD. كفالة خطية 6 شهور ومعاينة 15 دقيقة قبل الدفع.',
-        image: 'https://lh3.googleusercontent.com/d/1koTm1a3ShWRXmdL_A4r8ja6rYApr2_VQ=w800',
-        tags: ['جامعات', 'محاسبة']
-      },
-      {
-        id: 'LAP-5510',
-        brand: 'Dell',
-        price: 240,
-        warranty: '6 شهور كفالة خطية',
-        gifts: 'شنطة + ماوس هدية',
-        title: 'Dell Latitude 5510 - Core i5 جيل 10 - رام 8GB - 256GB SSD',
-        description: 'مناسب لـ: الدراسة الجامعية، العمل المكتبي، الإكسل والمحاسبة، والاجتماعات أونلاين. لابتوب Dell Latitude 5510، معالج Core i5 الجيل 10، رام 8GB، تخزين 256GB SSD. كفالة خطية 6 شهور ومعاينة 15 دقيقة قبل الدفع.',
-        image: 'https://lh3.googleusercontent.com/d/1NQjIzR5d7sEFK7oUBynY-nc1CIQBGUyU=w800',
-        tags: ['جامعات', 'محاسبة']
-      },
-      {
-        id: 'LAP-5480',
-        brand: 'Dell',
-        price: 230,
-        warranty: '6 شهور كفالة خطية',
-        gifts: 'شنطة + ماوس هدية',
-        title: 'Dell Latitude 5480 - Core i7 جيل 8 - رام 8GB - 256GB SSD',
-        description: 'مناسب لـ: طلاب الجامعات، المحاسبة، الأوفيس، والعمل اليومي بأداء سريع وموثوق. لابتوب Dell Latitude 5480، معالج Core i7-8650U الجيل 8، رام 8GB، تخزين 256GB SSD. كفالة خطية 6 شهور ومعاينة 15 دقيقة قبل الدفع.',
-        image: 'https://lh3.googleusercontent.com/d/1Kf6mhxF4xRvZTztqXbpPmoXF_TsE_9-J=w800',
-        tags: ['جامعات', 'محاسبة']
-      },
-      {
-        id: 'LAP-5410',
-        brand: 'Dell',
-        price: 230,
-        warranty: '6 شهور كفالة خطية',
-        gifts: 'شنطة + ماوس هدية',
-        title: 'Dell Latitude 5410 - Core i5 جيل 8 - شاشة 14 بوصة',
-        description: 'مناسب لـ: الطلاب، المحاسبة، الشغل المكتبي، والتنقل بحجم 14 بوصة عملي. لابتوب Dell Latitude 5410، معالج Core i5 الجيل 8، رام 8GB، تخزين 256GB SSD، شاشة 14 بوصة. كفالة خطية 6 شهور ومعاينة 15 دقيقة قبل الدفع.',
-        image: 'https://lh3.googleusercontent.com/d/1xWZR8ewbuMCbbkS1Ouqg-xweTHtoaE5w=w800',
-        tags: ['جامعات', 'محاسبة']
-      },
-      {
-        id: 'LAP-T470S',
-        brand: 'Lenovo',
-        price: 215,
-        warranty: '6 شهور كفالة خطية',
-        gifts: 'شنطة + ماوس هدية',
-        title: 'Lenovo ThinkPad T470s لمس - Core i5 جيل 7 - 256GB SSD',
-        description: 'مناسب لـ: الدراسة، التصفح، الأوفيس، والعمل الخفيف بتصميم نحيف وشاشة لمس. لابتوب Lenovo ThinkPad T470s، معالج Core i5 الجيل 7، رام 8GB، تخزين 256GB SSD. كفالة خطية 6 شهور ومعاينة 15 دقيقة قبل الدفع.',
-        image: 'https://lh3.googleusercontent.com/d/1lvgaRL7BQ1-xKrpCoXPvi4CWjGjH0Skr=w800',
-        tags: ['جامعات', 'لمس']
-      },
-      {
-        id: 'LAP-VOSTRO',
-        brand: 'Dell',
-        price: 210,
-        warranty: '6 شهور كفالة خطية',
-        gifts: 'شنطة + ماوس هدية',
-        title: 'Dell Vostro 15 3510 - Core i3 جيل 11 - رام 8GB - 256GB SSD',
-        description: 'مناسب لـ: طلاب المدارس والجامعات، الأوفيس، الدروس أونلاين، والتصفح اليومي بسعر اقتصادي. لابتوب Dell Vostro 15 3510، معالج Core i3-1115G4 الجيل 11، رام 8GB، تخزين 256GB SSD. كفالة خطية 6 شهور ومعاينة 15 دقيقة قبل الدفع.',
-        image: 'https://lh3.googleusercontent.com/d/1XAvr2DhBfSNBm9727VAzTDgn0tL8Uaxo=w800',
-        tags: ['جامعات', 'محاسبة']
-      },
-      {
-        id: 'LAP-HP4530S',
-        brand: 'HP',
-        price: 140,
-        warranty: '6 شهور كفالة خطية',
-        gifts: 'شنطة + ماوس هدية',
-        title: 'HP ProBook 4530s - Core i5 جيل 2 - سعر اقتصادي',
-        description: 'مناسب لـ: التصفح اليومي، متابعة الدروس أونلاين، وبرامج الأوفيس البسيطة بأقل ميزانية. لابتوب HP ProBook 4530s، معالج Core i5 الجيل 2، رام 4GB، تخزين 300GB HDD. كفالة خطية 6 شهور ومعاينة 15 دقيقة قبل الدفع.',
-        image: 'https://lh3.googleusercontent.com/d/1ycvU55gHBKnZXgB2PIJuNLwW7ms2hHuM=w800',
-        tags: ['جامعات']
-      }
-    ];
+  {
+    "id": "LAP-5420",
+    "brand": "Dell",
+    "price": 350,
+    "warranty": "6 شهور كفالة خطية",
+    "gifts": "شنطة + ماوس هدية",
+    "title": "Dell Latitude 5420 - Core i7 جيل 11 - رام 16GB - هارد 512GB SSD",
+    "description": "مناسب لـ: البرمجة، الهندسة، تحليل البيانات، التصميم الجرافيكي، وتعدد المهام الثقيلة. لابتوب Dell Latitude 5420 بحالة ممتازة، معالج Core i7 الجيل 11، رام 16GB، تخزين 512GB SSD، شاشة Full HD، كرت Intel Iris Xe، ويندوز 11. كفالة خطية 6 شهور ومعاينة 15 دقيقة قبل الدفع.",
+    "image": "https://lh3.googleusercontent.com/d/1GGHEzCGhMWIBd0aiR9TiylU0zBQ7pOeZ=w800",
+    "images": [
+      "https://lh3.googleusercontent.com/d/1GGHEzCGhMWIBd0aiR9TiylU0zBQ7pOeZ=w800",
+      "https://lh3.googleusercontent.com/d/19OEEwQVGzF9chbi-57d5X6z-StlAYtiy=w800",
+      "https://lh3.googleusercontent.com/d/1jyY0pI6CHnmQdFDGTKoADAQId4CrAlLw=w800",
+      "https://lh3.googleusercontent.com/d/1FN-18lZoMxIr6W7huyOFtkAZehSq9_dl=w800"
+    ],
+    "tags": [
+      "برمجة",
+      "تصميم"
+    ]
+  },
+  {
+    "id": "LAP-5520-I7",
+    "brand": "Dell",
+    "price": 349,
+    "warranty": "6 شهور كفالة خطية",
+    "gifts": "شنطة + ماوس هدية",
+    "title": "Dell Latitude 5520 - Core i7 جيل 11 - شاشة 15.6 بوصة",
+    "description": "مناسب لـ: المحاسبة، البرمجة، طلاب الجامعات، والعمل المكتبي بشاشة كبيرة 15.6 بوصة. لابتوب Dell Latitude 5520، معالج Core i7-1185G7 الجيل 11، رام 8GB قابلة للتطوير، تخزين 256GB SSD، كرت Intel Iris Xe. كفالة خطية 6 شهور ومعاينة 15 دقيقة قبل الدفع.",
+    "image": "https://lh3.googleusercontent.com/d/1IJdh5xfjCBUu2J1l6tC_vkacOygDF_PV=w800",
+    "images": [
+      "https://lh3.googleusercontent.com/d/1IJdh5xfjCBUu2J1l6tC_vkacOygDF_PV=w800",
+      "https://lh3.googleusercontent.com/d/1huziAHkv0IW9wT7IWuu2Ssr8h01q1CPv=w800",
+      "https://lh3.googleusercontent.com/d/1tttxFOEDOTgDG34hEh3OFcp_oeJOt4DW=w800"
+    ],
+    "tags": [
+      "جامعات",
+      "برمجة",
+      "محاسبة"
+    ]
+  },
+  {
+    "id": "LAP-7410",
+    "brand": "Dell",
+    "price": 330,
+    "warranty": "6 شهور كفالة خطية",
+    "gifts": "شنطة + ماوس هدية",
+    "title": "Dell Latitude 7410 2-in-1 لمس 360° - Core i7 جيل 10 - رام 16GB",
+    "description": "مناسب لـ: طلاب الجامعات، العروض التقديمية، القراءة والملاحظات، والعمل الإداري والتنقل. لابتوب Dell Latitude 7410 2-in-1 يلتف 360 درجة، معالج Core i7 الجيل 10، رام 16GB، تخزين 256GB SSD، شاشة Full HD لمس. توصيل مجاني، كفالة خطية 6 شهور ومعاينة 15 دقيقة قبل الدفع.",
+    "image": "https://lh3.googleusercontent.com/d/1OqMlNmp1gjWLkBPrmhkTjPQMMvRlJQUC=w800",
+    "images": [
+      "https://lh3.googleusercontent.com/d/1OqMlNmp1gjWLkBPrmhkTjPQMMvRlJQUC=w800",
+      "https://lh3.googleusercontent.com/d/1pM4jdTmKRc7HsGK2XiUc5ZRQfGyKHuuY=w800",
+      "https://lh3.googleusercontent.com/d/12DszHUeyxSOBIs4mGTvkazVvA_FL220n=w800"
+    ],
+    "tags": [
+      "جامعات",
+      "لمس"
+    ]
+  },
+  {
+    "id": "LAP-7430",
+    "brand": "Dell",
+    "price": 300,
+    "warranty": "6 شهور كفالة خطية",
+    "gifts": "شنطة + ماوس هدية",
+    "title": "Dell Latitude 7430 2-in-1 لمس 360° - Core i5 جيل 11 - رام 16GB",
+    "description": "مناسب لـ: طلاب الجامعات، رجال الأعمال، التنقل اليومي، والدراسة التفاعلية بشاشة لمس 360 درجة. لابتوب Dell Latitude 7430 2-in-1 أنيق، معالج Core i5-1145G7 الجيل 11، رام 16GB، تخزين 256GB SSD، شاشة 14 بوصة لمس. كفالة خطية 6 شهور ومعاينة 15 دقيقة قبل الدفع.",
+    "image": "https://lh3.googleusercontent.com/d/1qQMSoOvbSdO9SaJHh_VCx-BPSTsTkGxk=w800",
+    "images": [
+      "https://lh3.googleusercontent.com/d/1qQMSoOvbSdO9SaJHh_VCx-BPSTsTkGxk=w800",
+      "https://lh3.googleusercontent.com/d/12Csubn7Ged2UbjpesR7CFdOTVAltGVXZ=w800",
+      "https://lh3.googleusercontent.com/d/1TOX-E2B_DWCIeIsoJ8e2DSoic-kQ3xTg=w800",
+      "https://lh3.googleusercontent.com/d/1ULSF5WnenWNUA1dpJG3E3tGcBdUZ8ZEe=w800"
+    ],
+    "tags": [
+      "جامعات",
+      "لمس"
+    ]
+  },
+  {
+    "id": "LAP-5320",
+    "brand": "Dell",
+    "price": 289,
+    "warranty": "6 شهور كفالة خطية",
+    "gifts": "شنطة + ماوس هدية",
+    "title": "Dell Latitude 5320 لمس - Core i5 جيل 11 - رام 16GB",
+    "description": "مناسب لـ: طلاب الجامعات، الشغل عن بُعد، البرمجة الخفيفة، والتنقل اليومي بوزن خفيف جداً. لابتوب Dell Latitude 5320، معالج Core i5-1145G7 الجيل 11، رام 16GB، تخزين 256GB SSD، شاشة 13.3 بوصة لمس. كفالة خطية 6 شهور ومعاينة 15 دقيقة قبل الدفع.",
+    "image": "https://lh3.googleusercontent.com/d/1CSRp6QFWls1Mci0s0qa0jd4pZOWv9ZEz=w800",
+    "images": [
+      "https://lh3.googleusercontent.com/d/1CSRp6QFWls1Mci0s0qa0jd4pZOWv9ZEz=w800",
+      "https://lh3.googleusercontent.com/d/1SlrRJhkV97_32Fp7gdEyzazIbj3du886=w800",
+      "https://lh3.googleusercontent.com/d/1YXUyZ6hT_5J178hEIYniU70lu_eNeZ53=w800",
+      "https://lh3.googleusercontent.com/d/1rMZtBABvvKRrH2_YC7tjJEP6Hd94u5uA=w800"
+    ],
+    "tags": [
+      "جامعات",
+      "برمجة",
+      "لمس"
+    ]
+  },
+  {
+    "id": "LAP-5520-I5",
+    "brand": "Dell",
+    "price": 289,
+    "warranty": "6 شهور كفالة خطية",
+    "gifts": "شنطة + ماوس هدية",
+    "title": "Dell Latitude 5520 - Core i5 جيل 11 - شاشة 15.6 بوصة",
+    "description": "مناسب لـ: المحاسبة، الإكسل والأوفيس، الدراسة الجامعية، والعمل المكتبي بشاشة واسعة 15.6 بوصة. لابتوب Dell Latitude 5520، معالج Core i5-1145G7 الجيل 11، رام 8GB، تخزين 256GB SSD. كفالة خطية 6 شهور ومعاينة 15 دقيقة قبل الدفع.",
+    "image": "https://lh3.googleusercontent.com/d/1Btky-OEtzOq9BHiMLI3Q4Nna6JYP1Lxi=w800",
+    "images": [
+      "https://lh3.googleusercontent.com/d/1Btky-OEtzOq9BHiMLI3Q4Nna6JYP1Lxi=w800",
+      "https://lh3.googleusercontent.com/d/19UTskO6viC4wQMJE4JnyEdIg37TYD7PT=w800",
+      "https://lh3.googleusercontent.com/d/10LZWqYUiJPpjtq9ppku1LGKpN2ikCl_2=w800"
+    ],
+    "tags": [
+      "جامعات",
+      "محاسبة"
+    ]
+  },
+  {
+    "id": "LAP-HP15-13",
+    "brand": "HP",
+    "price": 280,
+    "warranty": "6 شهور كفالة خطية",
+    "gifts": "شنطة + ماوس هدية",
+    "title": "HP Notebook 15 - Core i3 جيل 13 - شاشة 15.6 بوصة",
+    "description": "مناسب لـ: الدراسة الجامعية، الأوفيس، التصفح السريع، والعمل اليومي بمعالج حديث جداً. لابتوب HP Notebook 15، معالج Core i3-1315U الجيل 13، رام 8GB، تخزين 256GB SSD، شاشة 15.6 بوصة. كفالة خطية 6 شهور ومعاينة 15 دقيقة قبل الدفع.",
+    "image": "https://lh3.googleusercontent.com/d/1LXGS-bTjlWfchbVUC86CN4vMqzvr9cEp=w800",
+    "images": [
+      "https://lh3.googleusercontent.com/d/1LXGS-bTjlWfchbVUC86CN4vMqzvr9cEp=w800",
+      "https://lh3.googleusercontent.com/d/1atr2XIBNj3fct-e6D7TKR0lfzGKi2g5f=w800",
+      "https://lh3.googleusercontent.com/d/1Jvub00v3m7_JFsktv9-zNO6XZ5Ol3alp=w800"
+    ],
+    "tags": [
+      "جامعات",
+      "محاسبة"
+    ]
+  },
+  {
+    "id": "LAP-TP-TOUCH",
+    "brand": "Lenovo",
+    "price": 270,
+    "warranty": "6 شهور كفالة خطية",
+    "gifts": "شنطة + ماوس هدية",
+    "title": "Lenovo ThinkPad لمس - Core i7 جيل 8 - رام 16GB - هارد 512GB SSD",
+    "description": "مناسب لـ: البرمجة، إدارة الأعمال، تعدد المهام، والعمل لساعات طويلة بمتانة عالية. لابتوب Lenovo ThinkPad لمس، معالج Core i7 الجيل 8، رام 16GB، تخزين 512GB SSD، شاشة Full HD لمس. كفالة خطية 6 شهور ومعاينة 15 دقيقة قبل الدفع.",
+    "image": "https://lh3.googleusercontent.com/d/1WkPzssmFu_-9ZHMJdSYpZpUccgK941ZB=w800",
+    "images": [
+      "https://lh3.googleusercontent.com/d/1WkPzssmFu_-9ZHMJdSYpZpUccgK941ZB=w800",
+      "https://lh3.googleusercontent.com/d/1_iV3E7rW5FUI4G6IEVFPN_pEsQsOaqqz=w800",
+      "https://lh3.googleusercontent.com/d/11p9s296D1Skbl6njYXFSkQdcV5sh16Kb=w800"
+    ],
+    "tags": [
+      "برمجة",
+      "لمس"
+    ]
+  },
+  {
+    "id": "LAP-TECNO-T1",
+    "brand": "Tecno",
+    "price": 245,
+    "warranty": "6 شهور كفالة خطية",
+    "gifts": "شنطة + سماعات هدية",
+    "title": "Tecno MegaBook T1 - Core i5 جيل 10 - رام 12GB - هارد 512GB SSD",
+    "description": "مناسب لـ: طلاب الجامعات، الشغل المكتبي، تخزين ملفات كبيرة، والمشاهدة بتصميم نحيف وأنيق. لابتوب Tecno MegaBook T1، معالج Core i5-1035G1 الجيل 10، رام 12GB، تخزين 512GB SSD. كفالة خطية 3 شهور ومعاينة 15 دقيقة قبل الدفع.",
+    "image": "https://lh3.googleusercontent.com/d/1_hXvGGbDWy1vHVJglSFEh5SVT5j4oWxB=w800",
+    "images": [
+      "https://lh3.googleusercontent.com/d/1_hXvGGbDWy1vHVJglSFEh5SVT5j4oWxB=w800",
+      "https://lh3.googleusercontent.com/d/1ej8BD8ksutDSW2v0ux7AYLk-9mOvdE4L=w800",
+      "https://lh3.googleusercontent.com/d/1MDL_SlvoQG1MFCRZ-EjWnnSVxVeSUhmj=w800"
+    ],
+    "tags": [
+      "جامعات",
+      "تصميم"
+    ]
+  },
+  {
+    "id": "LAP-INSP-AMD",
+    "brand": "Dell",
+    "price": 245,
+    "warranty": "6 شهور كفالة خطية",
+    "gifts": "شنطة + ماوس هدية",
+    "title": "Dell Inspiron 15 - Core i7 جيل 7 - كرت شاشة AMD 2GB",
+    "description": "مناسب لـ: التصميم الجرافيكي الخفيف، الأوتوكاد والمونتاج الخفيف، وتخزين ملفات ضخمة. لابتوب Dell Inspiron، معالج Core i7-7500U، كرت شاشة منفصل AMD 2GB، رام 8GB، تخزين مزدوج 256GB SSD + 1TB HDD، شاشة 15.6 بوصة. كفالة خطية 6 شهور ومعاينة 15 دقيقة قبل الدفع.",
+    "image": "https://lh3.googleusercontent.com/d/12oHutwcpMsPvARZBOiHEz1tNXxr44rMW=w800",
+    "images": [
+      "https://lh3.googleusercontent.com/d/12oHutwcpMsPvARZBOiHEz1tNXxr44rMW=w800",
+      "https://lh3.googleusercontent.com/d/13kaW8_cXW7aKXQ4aIiwM81YXLxZ2L6Bx=w800",
+      "https://lh3.googleusercontent.com/d/1OBiWee0HfQap6NyMqKQFeF7ypJMPBukC=w800"
+    ],
+    "tags": [
+      "تصميم"
+    ]
+  },
+  {
+    "id": "LAP-HP430G3",
+    "brand": "HP",
+    "price": 245,
+    "warranty": "6 شهور كفالة خطية",
+    "gifts": "شنطة + ماوس هدية",
+    "title": "HP ProBook 430 G3 - Core i7 جيل 6 - هارد 512GB SSD",
+    "description": "مناسب لـ: الدراسة الجامعية، الأعمال الإدارية، وتخزين ملفات كثيرة بسرعة عالية. لابتوب HP ProBook 430 G3، معالج Core i7 الجيل 6، رام 8GB، تخزين 512GB SSD. كفالة خطية 6 شهور ومعاينة 15 دقيقة قبل الدفع.",
+    "image": "https://lh3.googleusercontent.com/d/1UkCmS5JrwMkrCbZ4Q9QK1pWaNECvUvTc=w800",
+    "images": [
+      "https://lh3.googleusercontent.com/d/1UkCmS5JrwMkrCbZ4Q9QK1pWaNECvUvTc=w800",
+      "https://lh3.googleusercontent.com/d/1jW-4tBpLjePCqaWarELyNFgvGr5hQGmi=w800",
+      "https://lh3.googleusercontent.com/d/1xfJylA4YrX0ZGLlcWRKJbZqvd-jynrMh=w800"
+    ],
+    "tags": [
+      "جامعات"
+    ]
+  },
+  {
+    "id": "LAP-HP-PRO11",
+    "brand": "HP",
+    "price": 240,
+    "warranty": "6 شهور كفالة خطية",
+    "gifts": "شنطة + ماوس هدية",
+    "title": "HP ProBook - Core i5 جيل 11 - كرت شاشة Intel Iris Xe",
+    "description": "مناسب لـ: طلاب الجامعات، المحاسبة، الأوفيس، والعمل اليومي بأداء حديث وسعر اقتصادي. لابتوب HP ProBook، معالج Core i5-1145G7 الجيل 11، كرت Intel Iris Xe، رام 8GB، تخزين 256GB SSD. كفالة خطية 6 شهور ومعاينة 15 دقيقة قبل الدفع.",
+    "image": "https://lh3.googleusercontent.com/d/1koTm1a3ShWRXmdL_A4r8ja6rYApr2_VQ=w800",
+    "images": [
+      "https://lh3.googleusercontent.com/d/1koTm1a3ShWRXmdL_A4r8ja6rYApr2_VQ=w800",
+      "https://lh3.googleusercontent.com/d/1qUSUpCirm5XpEbRV_D6yWlscORbXjonA=w800",
+      "https://lh3.googleusercontent.com/d/1ilCHKARZzpp1T5WVN3g3Ik36iO7IdQwG=w800"
+    ],
+    "tags": [
+      "جامعات",
+      "محاسبة"
+    ]
+  },
+  {
+    "id": "LAP-5510",
+    "brand": "Dell",
+    "price": 240,
+    "warranty": "6 شهور كفالة خطية",
+    "gifts": "شنطة + ماوس هدية",
+    "title": "Dell Latitude 5510 - Core i5 جيل 10 - رام 8GB - 256GB SSD",
+    "description": "مناسب لـ: الدراسة الجامعية، العمل المكتبي، الإكسل والمحاسبة، والاجتماعات أونلاين. لابتوب Dell Latitude 5510، معالج Core i5 الجيل 10، رام 8GB، تخزين 256GB SSD. كفالة خطية 6 شهور ومعاينة 15 دقيقة قبل الدفع.",
+    "image": "https://lh3.googleusercontent.com/d/1NQjIzR5d7sEFK7oUBynY-nc1CIQBGUyU=w800",
+    "images": [
+      "https://lh3.googleusercontent.com/d/1NQjIzR5d7sEFK7oUBynY-nc1CIQBGUyU=w800",
+      "https://lh3.googleusercontent.com/d/1Eqe1BmO3MZkXbMeJj0bnPK6iX2bM974t=w800",
+      "https://lh3.googleusercontent.com/d/1UHkp-m878jA1gqaMei9xemoQYQRGbMsj=w800"
+    ],
+    "tags": [
+      "جامعات",
+      "محاسبة"
+    ]
+  },
+  {
+    "id": "LAP-5480",
+    "brand": "Dell",
+    "price": 230,
+    "warranty": "6 شهور كفالة خطية",
+    "gifts": "شنطة + ماوس هدية",
+    "title": "Dell Latitude 5480 - Core i7 جيل 8 - رام 8GB - 256GB SSD",
+    "description": "مناسب لـ: طلاب الجامعات، المحاسبة، الأوفيس، والعمل اليومي بأداء سريع وموثوق. لابتوب Dell Latitude 5480، معالج Core i7-8650U الجيل 8، رام 8GB، تخزين 256GB SSD. كفالة خطية 6 شهور ومعاينة 15 دقيقة قبل الدفع.",
+    "image": "https://lh3.googleusercontent.com/d/1Kf6mhxF4xRvZTztqXbpPmoXF_TsE_9-J=w800",
+    "images": [
+      "https://lh3.googleusercontent.com/d/1Kf6mhxF4xRvZTztqXbpPmoXF_TsE_9-J=w800",
+      "https://lh3.googleusercontent.com/d/1WTrdmGeOYljFQDS4HKt2xqCoenpgRMBh=w800",
+      "https://lh3.googleusercontent.com/d/1e3ctqeWbb8yjGLs9B_OSUfpIvlvdHTqg=w800"
+    ],
+    "tags": [
+      "جامعات",
+      "محاسبة"
+    ]
+  },
+  {
+    "id": "LAP-5410",
+    "brand": "Dell",
+    "price": 230,
+    "warranty": "6 شهور كفالة خطية",
+    "gifts": "شنطة + ماوس هدية",
+    "title": "Dell Latitude 5410 - Core i5 جيل 8 - شاشة 14 بوصة",
+    "description": "مناسب لـ: الطلاب، المحاسبة، الشغل المكتبي، والتنقل بحجم 14 بوصة عملي. لابتوب Dell Latitude 5410، معالج Core i5 الجيل 8، رام 8GB، تخزين 256GB SSD، شاشة 14 بوصة. كفالة خطية 6 شهور ومعاينة 15 دقيقة قبل الدفع.",
+    "image": "https://lh3.googleusercontent.com/d/1xWZR8ewbuMCbbkS1Ouqg-xweTHtoaE5w=w800",
+    "images": [
+      "https://lh3.googleusercontent.com/d/1xWZR8ewbuMCbbkS1Ouqg-xweTHtoaE5w=w800",
+      "https://lh3.googleusercontent.com/d/1UOd3YXhsdwCzYx-G1-OL3ec0rR1oA26F=w800",
+      "https://lh3.googleusercontent.com/d/14e5a_jmozUECrYp-LwCFqE8lTaRM40UV=w800"
+    ],
+    "tags": [
+      "جامعات",
+      "محاسبة"
+    ]
+  },
+  {
+    "id": "LAP-T470S",
+    "brand": "Lenovo",
+    "price": 215,
+    "warranty": "6 شهور كفالة خطية",
+    "gifts": "شنطة + ماوس هدية",
+    "title": "Lenovo ThinkPad T470s لمس - Core i5 جيل 7 - 256GB SSD",
+    "description": "مناسب لـ: الدراسة، التصفح، الأوفيس، والعمل الخفيف بتصميم نحيف وشاشة لمس. لابتوب Lenovo ThinkPad T470s، معالج Core i5 الجيل 7، رام 8GB، تخزين 256GB SSD. كفالة خطية 6 شهور ومعاينة 15 دقيقة قبل الدفع.",
+    "image": "https://lh3.googleusercontent.com/d/1lvgaRL7BQ1-xKrpCoXPvi4CWjGjH0Skr=w800",
+    "images": [
+      "https://lh3.googleusercontent.com/d/1lvgaRL7BQ1-xKrpCoXPvi4CWjGjH0Skr=w800",
+      "https://lh3.googleusercontent.com/d/1DVekAWnx25rS7Ox-xmTukVvfAt9eupNr=w800",
+      "https://lh3.googleusercontent.com/d/19Sk3D4vLLhW45uYh9s_Y_BBIbfzjWrIv=w800"
+    ],
+    "tags": [
+      "جامعات",
+      "محاسبة",
+      "تصميم",
+      "لمس"
+    ]
+  },
+  {
+    "id": "LAP-VOSTRO",
+    "brand": "Dell",
+    "price": 210,
+    "warranty": "6 شهور كفالة خطية",
+    "gifts": "شنطة + ماوس هدية",
+    "title": "Dell Vostro 15 3510 - Core i3 جيل 11 - رام 8GB - 256GB SSD",
+    "description": "مناسب لـ: طلاب المدارس والجامعات، الأوفيس، الدروس أونلاين، والتصفح اليومي بسعر اقتصادي. لابتوب Dell Vostro 15 3510، معالج Core i3-1115G4 الجيل 11، رام 8GB، تخزين 256GB SSD. كفالة خطية 6 شهور ومعاينة 15 دقيقة قبل الدفع.",
+    "image": "https://lh3.googleusercontent.com/d/1XAvr2DhBfSNBm9727VAzTDgn0tL8Uaxo=w800",
+    "images": [
+      "https://lh3.googleusercontent.com/d/1XAvr2DhBfSNBm9727VAzTDgn0tL8Uaxo=w800",
+      "https://lh3.googleusercontent.com/d/1wfJT5OpD1H7kfHV2Ra0cvUjvlfAPnqgk=w800",
+      "https://lh3.googleusercontent.com/d/1KRpdlfMx6oVGSJEtChIy99NDpKBuDsWR=w800"
+    ],
+    "tags": [
+      "جامعات",
+      "محاسبة"
+    ]
+  },
+  {
+    "id": "LAP-HP4530S",
+    "brand": "HP",
+    "price": 140,
+    "warranty": "6 شهور كفالة خطية",
+    "gifts": "شنطة + ماوس هدية",
+    "title": "HP ProBook 4530s - Core i5 جيل 2 - سعر اقتصادي",
+    "description": "مناسب لـ: التصفح اليومي، متابعة الدروس أونلاين، وبرامج الأوفيس البسيطة بأقل ميزانية. لابتوب HP ProBook 4530s، معالج Core i5 الجيل 2، رام 4GB، تخزين 300GB HDD. كفالة خطية 6 شهور ومعاينة 15 دقيقة قبل الدفع.",
+    "image": "https://lh3.googleusercontent.com/d/1ycvU55gHBKnZXgB2PIJuNLwW7ms2hHuM=w800",
+    "images": [
+      "https://lh3.googleusercontent.com/d/1ycvU55gHBKnZXgB2PIJuNLwW7ms2hHuM=w800",
+      "https://lh3.googleusercontent.com/d/1v8-VuM8dOTV1OyfRSaS1pBYNGNw4O7Qm=w800",
+      "https://lh3.googleusercontent.com/d/1srSxKdtabu9caXAS_JgoPO6K6lekpDMT=w800"
+    ],
+    "tags": [
+      "محاسبة"
+    ]
+  },
+  {
+    "id": "LAP-T490",
+    "brand": "Lenovo",
+    "price": 250,
+    "warranty": "6 شهور كفالة خطية",
+    "gifts": "شنطة + ماوس هدية",
+    "title": "Lenovo ThinkPad T490 - Core i7 جيل 8 - كرت شاشة NVIDIA 2GB - شاشة 15.6 بوصة",
+    "description": "مناسب لـ: التصميم الجرافيكي الخفيف، البرمجة، الهندسة، طلاب الجامعات، والأعمال اللي بتحتاج كرت شاشة منفصل. لابتوب Lenovo ThinkPad T490 بحالة الوكالة، معالج Core i7 الجيل 8، كرتين شاشة (Intel + NVIDIA GeForce 2GB منفصل)، رام 8GB، تخزين 256GB SSD سريع، شاشة 15.6 بوصة، ويندوز 11. كفالة خطية 6 شهور، معاينة 15 دقيقة قبل الدفع، وتوصيل مجاني مع شنطة وماوس هدية.",
+    "image": "https://lh3.googleusercontent.com/d/1X5f3D7O7q802wgGSqybfvcDY4BtafRQB=w800",
+    "images": [
+      "https://lh3.googleusercontent.com/d/1X5f3D7O7q802wgGSqybfvcDY4BtafRQB=w800",
+      "https://lh3.googleusercontent.com/d/1a2aMGU82Wls5Vgv6mN7WLJgFdyKIuaHx=w800",
+      "https://lh3.googleusercontent.com/d/1lcfHJFvwIYxtva0ywNjDqWl27X1cRrCW=w800",
+      "https://lh3.googleusercontent.com/d/1jVvXPGqQWTMiGusKmLHvHSEjlMSEfDiK=w800"
+    ],
+    "tags": [
+      "جامعات",
+      "برمجة",
+      "تصميم"
+    ]
+  },
+  {
+    "id": "LAP-ASUS-TUF",
+    "brand": "Asus",
+    "price": 520,
+    "warranty": "6 شهور كفالة خطية",
+    "gifts": "شنطة + ماوس هدية",
+    "title": "ASUS TUF Gaming - Ryzen 7 4800H - GTX 1660 Ti 6GB - رام 16GB - شاشة 144Hz",
+    "description": "مناسب لـ: الألعاب الثقيلة والجيمنج (FC 25 وغيرها)، المونتاج، الهندسة، والرندر الاحترافي. لابتوب ASUS TUF Gaming بحالة الوكالة، معالج AMD Ryzen 7 4800H ثماني النواة، كرت شاشة منفصل NVIDIA GTX 1660 Ti 6GB، رام 16GB، تخزين مزدوج 512GB SSD + 1TB HDD، شاشة 144Hz، كيبورد RGB. كفالة خطية 6 شهور، معاينة 15 دقيقة قبل الدفع، وتوصيل مجاني مع شنطة وماوس هدية.",
+    "image": "https://lh3.googleusercontent.com/d/10Ppsfnl_AYQs08AyyWAV9CkvCm7K7s00=w800",
+    "images": [
+      "https://lh3.googleusercontent.com/d/10Ppsfnl_AYQs08AyyWAV9CkvCm7K7s00=w800",
+      "https://lh3.googleusercontent.com/d/1SsUGlSqLRPLQvl1UIzBKvJOjmBTcqp2f=w800",
+      "https://lh3.googleusercontent.com/d/1Rf_qI6IbcEuDg6R80QJNlezuK_DYedA-=w800"
+    ],
+    "tags": [
+      "برمجة",
+      "تصميم",
+      "جيمنج"
+    ]
+  },
+  {
+    "id": "LAP-HP-PRO7",
+    "brand": "HP",
+    "price": 210,
+    "warranty": "6 شهور كفالة خطية",
+    "gifts": "شنطة + ماوس هدية",
+    "title": "HP ProBook - Core i5 جيل 7 - شاشة 15.6 بوصة",
+    "description": "مناسب لـ: الدراسة الجامعية، المحاسبة، الأوفيس، والعمل المكتبي اليومي بشاشة كبيرة 15.6 بوصة. لابتوب HP ProBook، معالج Core i5 الجيل 7، رام 8GB، تخزين 256GB SSD، شاشة 15.6 بوصة، ويندوز 11. كفالة خطية 6 شهور، معاينة 15 دقيقة قبل الدفع، وتوصيل مجاني مع شنطة وماوس هدية.",
+    "image": "https://lh3.googleusercontent.com/d/1WPOM7unqoQyb7fhxZN4gc4Nguo7cXyuM=w800",
+    "images": [
+      "https://lh3.googleusercontent.com/d/1WPOM7unqoQyb7fhxZN4gc4Nguo7cXyuM=w800",
+      "https://lh3.googleusercontent.com/d/1-B3xTYU1u47tzhlby0PVAUyMjWHf5uIs=w800",
+      "https://lh3.googleusercontent.com/d/1v75_gljaafqdzFZ2SZXAlrVVzbAABL7Y=w800"
+    ],
+    "tags": [
+      "جامعات",
+      "محاسبة"
+    ]
+  },
+  {
+    "id": "LAP-E590",
+    "brand": "Lenovo",
+    "price": 210,
+    "warranty": "6 شهور كفالة خطية",
+    "gifts": "شنطة + ماوس هدية",
+    "title": "Lenovo ThinkPad E590 - Core i5 جيل 8 - شاشة 15.6 بوصة",
+    "description": "مناسب لـ: طلاب الجامعات، المحاسبة، البرمجة، والعمل المكتبي بشاشة 15.6 بوصة وراحة بالطباعة. لابتوب Lenovo ThinkPad E590، معالج Core i5 الجيل 8، رام 8GB، تخزين 256GB SSD، شاشة 15.6 بوصة، ويندوز 11 مع برامج أوفيس. كفالة خطية 6 شهور، معاينة 15 دقيقة قبل الدفع، وتوصيل مجاني مع شنطة وماوس هدية.",
+    "image": "https://lh3.googleusercontent.com/d/114ah0SQSVJ1t0QdusZupOp12uiyYO0k4=w800",
+    "images": [
+      "https://lh3.googleusercontent.com/d/114ah0SQSVJ1t0QdusZupOp12uiyYO0k4=w800",
+      "https://lh3.googleusercontent.com/d/1Y8RNLg6MBnF1KF9XY3pa-XyidvK06QxW=w800",
+      "https://lh3.googleusercontent.com/d/17_aIlK42w0O046vCcmV9auUV8djH0EF6=w800"
+    ],
+    "tags": [
+      "جامعات",
+      "برمجة",
+      "محاسبة"
+    ]
+  },
+  {
+    "id": "LAP-840G7",
+    "brand": "HP",
+    "price": 339,
+    "warranty": "6 شهور كفالة خطية",
+    "gifts": "شنطة + ماوس هدية",
+    "title": "HP EliteBook 840 G7 - Core i7 جيل 10 - رام 16GB - 512GB NVMe",
+    "description": "مناسب لـ: رجال الأعمال، الهندسة، البرمجة، وتعدد المهام الثقيلة بتصميم فخم وخفيف. لابتوب HP EliteBook 840 G7، معالج Core i7 الجيل 10، رام 16GB، تخزين 512GB SSD NVMe فائق السرعة، كيبورد مضيء. كفالة خطية 6 شهور، معاينة 15 دقيقة قبل الدفع، وتوصيل مجاني مع شنطة وماوس هدية.",
+    "image": "https://lh3.googleusercontent.com/d/1oYv7OJKrdsVcT2kY7VqCHdit5JZZo2MC=w800",
+    "images": [
+      "https://lh3.googleusercontent.com/d/1oYv7OJKrdsVcT2kY7VqCHdit5JZZo2MC=w800",
+      "https://lh3.googleusercontent.com/d/1_SiMGMb-WyoQbjdUjKZz_reBZkkduaSM=w800",
+      "https://lh3.googleusercontent.com/d/10Rkdd5Zr5oIKEdJyA_DWAqetQYpcqLXD=w800"
+    ],
+    "tags": [
+      "برمجة",
+      "تصميم"
+    ]
+  },
+  {
+    "id": "LAP-HP-NOTE6",
+    "brand": "HP",
+    "price": 190,
+    "warranty": "6 شهور كفالة خطية",
+    "gifts": "شنطة + ماوس هدية",
+    "title": "HP Notebook - Core i5 جيل 6 - كرت شاشة AMD 2GB",
+    "description": "مناسب لـ: الدراسة الجامعية، التصميم الخفيف، برامج الأوفيس، والعمل اليومي بكرت شاشة منفصل. لابتوب HP Notebook، معالج Core i5 الجيل 6، كرت شاشة منفصل AMD Radeon 2GB، رام 8GB، تخزين 256GB SSD. كفالة خطية 6 شهور، معاينة 15 دقيقة قبل الدفع، وتوصيل مجاني مع شنطة وماوس هدية.",
+    "image": "https://lh3.googleusercontent.com/d/1WKCGew0enTKHpD30na0Jn6GfJbuNiyaF=w800",
+    "images": [
+      "https://lh3.googleusercontent.com/d/1WKCGew0enTKHpD30na0Jn6GfJbuNiyaF=w800",
+      "https://lh3.googleusercontent.com/d/1RtdRNq-_8MploUVovPPTaEmlGZCTv9-6=w800",
+      "https://lh3.googleusercontent.com/d/1OfAjsacD8yGOzQQfCI6jpfFqhoyaJgMu=w800"
+    ],
+    "tags": [
+      "جامعات",
+      "محاسبة",
+      "تصميم"
+    ]
+  },
+  {
+    "id": "LAP-T440P",
+    "brand": "Lenovo",
+    "price": 150,
+    "warranty": "6 شهور كفالة خطية",
+    "gifts": "شنطة + ماوس هدية",
+    "title": "Lenovo ThinkPad T440p - Core i5 رباعي النواة - 8GB RAM",
+    "description": "مناسب لـ: المهام البرمجية والعمل المكتبي والدراسة بمتانة عالية ومعالج قوي وسعر اقتصادي. لابتوب Lenovo ThinkPad T440p، معالج Core i5-4710MQ رباعي النواة، رام 8GB، تخزين 128GB SSD سريع. كفالة خطية 6 شهور، معاينة 15 دقيقة قبل الدفع، وتوصيل مجاني مع شنطة وماوس هدية.",
+    "image": "https://lh3.googleusercontent.com/d/1gqxwFS9lLR9ii3vX6BeSLpgJ1dWfde7v=w800",
+    "images": [
+      "https://lh3.googleusercontent.com/d/1gqxwFS9lLR9ii3vX6BeSLpgJ1dWfde7v=w800",
+      "https://lh3.googleusercontent.com/d/1E-qwLweAMEMxTT7p5KuEgxt_e5nEVz47=w800",
+      "https://lh3.googleusercontent.com/d/19WpRzdHbht_ul1YBoH6TjF2BLFSGyy6g=w800"
+    ],
+    "tags": [
+      "جامعات",
+      "برمجة"
+    ]
+  },
+  {
+    "id": "LAP-I7-5TH-NV",
+    "brand": "Dell",
+    "price": 210,
+    "warranty": "6 شهور كفالة خطية",
+    "gifts": "شنطة + ماوس هدية",
+    "title": "لابتوب Core i7 جيل 5 - كرت NVIDIA 2GB - هارد مزدوج",
+    "description": "مناسب لـ: التصميم الخفيف، برامج الأوفيس، وتخزين ملفات ضخمة مع أداء ممتاز للطلاب والعمل. لابتوب Core i7 الجيل 5، كرت شاشة منفصل NVIDIA 2GB، رام 8GB، تخزين مزدوج 128GB SSD + 1TB HDD، شاشة 15.6 بوصة، ويندوز 10 برو. كفالة خطية 6 شهور، معاينة 15 دقيقة قبل الدفع، وتوصيل مجاني مع شنطة وماوس هدية.",
+    "image": "https://lh3.googleusercontent.com/d/1K6T1-3sjqIFC9TU6K71eKX_rUp6bzDD8=w800",
+    "images": [
+      "https://lh3.googleusercontent.com/d/1K6T1-3sjqIFC9TU6K71eKX_rUp6bzDD8=w800",
+      "https://lh3.googleusercontent.com/d/1sjOyftazc6zQq2v3jhYegKx2HqFM7ZWb=w800",
+      "https://lh3.googleusercontent.com/d/1jjblgDTvZcNf7HDK5ndoVCX_BuRMJYvB=w800"
+    ],
+    "tags": [
+      "جامعات",
+      "محاسبة",
+      "تصميم"
+    ]
+  },
+  {
+    "id": "LAP-SLIM1I",
+    "brand": "Lenovo",
+    "price": 300,
+    "warranty": "6 شهور كفالة خطية",
+    "gifts": "شنطة + ماوس هدية",
+    "title": "Lenovo IdeaPad Slim 1i - Core i5 جيل 12 - شاشة 15.6 FHD",
+    "description": "مناسب لـ: طلاب الجامعات، التنقل اليومي، الأوفيس والتصفح، والدراسة بشاشة Full HD وتصميم نحيف عصري. لابتوب Lenovo IdeaPad Slim 1i، معالج Core i5-1235U الجيل 12 فائق السرعة، رام 8GB، تخزين 256GB SSD NVMe، شاشة 15.6 بوصة FHD Slim، ويندوز 11. كفالة خطية 6 شهور، معاينة 15 دقيقة قبل الدفع، وتوصيل مجاني مع شنطة وماوس هدية.",
+    "image": "https://lh3.googleusercontent.com/d/1hLjBfAbv9GARnZVC7Tn9ZwdbujXGMzIa=w800",
+    "images": [
+      "https://lh3.googleusercontent.com/d/1hLjBfAbv9GARnZVC7Tn9ZwdbujXGMzIa=w800",
+      "https://lh3.googleusercontent.com/d/1QZ3cwBr0aXA8pZyekqRqSBqfT4kBLxCl=w800",
+      "https://lh3.googleusercontent.com/d/1jB2I8jl2E_AJqqJQUOZNVt4B4rJPqFaF=w800"
+    ],
+    "tags": [
+      "جامعات",
+      "محاسبة",
+      "تصميم"
+    ]
+  },
+  {
+    "id": "LAP-DELL-I5-5TH",
+    "brand": "Dell",
+    "price": 160,
+    "warranty": "6 شهور كفالة خطية",
+    "gifts": "شنطة + ماوس هدية",
+    "title": "Dell Latitude - Core i5 جيل 5 - رام 8GB - 256GB SSD",
+    "description": "مناسب لـ: الدراسة، المحاسبة، برامج الأوفيس، والعمل اليومي بميزانية اقتصادية واعتمادية عالية. لابتوب Dell Latitude، معالج Core i5 الجيل 5، رام 8GB قابلة للتطوير، تخزين 256GB SSD سريع، ويندوز 11 وأوفيس جاهز. كفالة خطية 6 شهور، معاينة 15 دقيقة قبل الدفع، وتوصيل مجاني مع شنطة وماوس هدية.",
+    "image": "https://lh3.googleusercontent.com/d/15tNQmWJAVLS7ybYQr_x099imOEX5WAo9=w800",
+    "images": [
+      "https://lh3.googleusercontent.com/d/15tNQmWJAVLS7ybYQr_x099imOEX5WAo9=w800",
+      "https://lh3.googleusercontent.com/d/1cG1V2wMAwaQpb6mpEV53piyuTE-CuwoI=w800",
+      "https://lh3.googleusercontent.com/d/1ikKliyxjfbaBfn9oCHwjgdYxxILKNsHZ=w800"
+    ],
+    "tags": [
+      "جامعات",
+      "محاسبة"
+    ]
+  },
+  {
+    "id": "LAP-LOQ15",
+    "brand": "Lenovo",
+    "price": 580,
+    "warranty": "6 شهور كفالة خطية",
+    "gifts": "شنطة + ماوس هدية",
+    "title": "Lenovo LOQ 15 Gaming - Core i7-12700H - RTX 3050 Ti 4GB",
+    "description": "مناسب لـ: الألعاب الحديثة القوية، المونتاج الاحترافي، الهندسة، والتصاميم والرندر ثلاثي الأبعاد. لابتوب Lenovo LOQ 15 Gaming، معالج Core i7-12700H الجيل 12 القوي، كرت شاشة منفصل NVIDIA GeForce RTX 3050 Ti 4GB، رام 16GB، تخزين 512GB SSD، شاشة 15.6 FHD، كيبورد بإضاءة RGB، ويندوز 11 برو. كفالة خطية 6 شهور، معاينة 15 دقيقة قبل الدفع، وتوصيل مجاني مع شنطة وماوس هدية.",
+    "image": "https://lh3.googleusercontent.com/d/1HZ0peIhi0dVgSEYSDCWCDDosXb4qCL3e=w800",
+    "images": [
+      "https://lh3.googleusercontent.com/d/1HZ0peIhi0dVgSEYSDCWCDDosXb4qCL3e=w800",
+      "https://lh3.googleusercontent.com/d/1wAmltZG4dzxbybwv8KZxA_-b8RStWSrJ=w800",
+      "https://lh3.googleusercontent.com/d/12Egk-E89eWCXg8mIMSrgLp5MwE6_Ae8z=w800"
+    ],
+    "tags": [
+      "برمجة",
+      "تصميم",
+      "جيمنج"
+    ]
+  },
+  {
+    "id": "LAP-DELL-I7-MX330",
+    "brand": "Dell",
+    "price": 330,
+    "warranty": "6 شهور كفالة خطية",
+    "gifts": "شنطة + ماوس هدية",
+    "title": "Dell Latitude - Core i7 جيل 10 - رام 16GB - كرت MX330 2GB",
+    "description": "مناسب لـ: البرمجة، التصميم الجرافيكي، المونتاج الخفيف، والمهام الهندسية والإدارية الثقيلة. لابتوب Dell Latitude، معالج Core i7 الجيل 10، كرت شاشة منفصل NVIDIA GeForce MX330 2GB، رام 16GB، تخزين 512GB SSD، شاشة 15.6 بوصة، ويندوز 11. كفالة خطية 6 شهور، معاينة 15 دقيقة قبل الدفع، وتوصيل مجاني مع شنطة وماوس هدية.",
+    "image": "https://lh3.googleusercontent.com/d/1o26oMy6s8S1w3MeHujbc2_L_jIhf3ESp=w800",
+    "images": [
+      "https://lh3.googleusercontent.com/d/1o26oMy6s8S1w3MeHujbc2_L_jIhf3ESp=w800",
+      "https://lh3.googleusercontent.com/d/1FNY-eI-Rqoj7WluN1-JEUcdvX0L-3FiO=w800",
+      "https://lh3.googleusercontent.com/d/1Nbi8lvgXbF6rG014OddRE1jpiYqsXM6r=w800"
+    ],
+    "tags": [
+      "برمجة",
+      "تصميم"
+    ]
+  },
+  {
+    "id": "LAP-X1-CARBON",
+    "brand": "Lenovo",
+    "price": 180,
+    "warranty": "6 شهور كفالة خطية",
+    "gifts": "شنطة + ماوس هدية",
+    "title": "Lenovo ThinkPad X1 Carbon - Core i7 جيل 5 - رام 8GB",
+    "description": "مناسب لـ: رجال الأعمال، التنقل والسفر، طلاب الدراسات العليا، والتصفح والأوفيس بوزن خفيف وفخامة عالية. لابتوب Lenovo ThinkPad X1 Carbon، بهيكل كربون نحيف وفائق الخفة والمتانة، معالج Core i7 الجيل 5، رام 8GB، تخزين 256GB SSD، ويندوز 11. كفالة خطية 6 شهور، معاينة 15 دقيقة قبل الدفع، وتوصيل مجاني مع شنطة وماوس هدية.",
+    "image": "https://lh3.googleusercontent.com/d/1ywTE4mMNePmbo7k6Bo8XLrxZboLSKmy3=w800",
+    "images": [
+      "https://lh3.googleusercontent.com/d/1ywTE4mMNePmbo7k6Bo8XLrxZboLSKmy3=w800",
+      "https://lh3.googleusercontent.com/d/1KSrz9YHcbVUgtS6CmhjdNOhX1frpQJWq=w800",
+      "https://lh3.googleusercontent.com/d/1qKyoQKxCNWoH-7cJJDwujw7FHmHDK5HH=w800"
+    ],
+    "tags": [
+      "جامعات",
+      "محاسبة"
+    ]
+  },
+  {
+    "id": "LAP-E580",
+    "brand": "Lenovo",
+    "price": 225,
+    "warranty": "6 شهور كفالة خطية",
+    "gifts": "شنطة + ماوس هدية",
+    "title": "Lenovo ThinkPad E580 - Core i5 جيل 8 - كرت AMD RX 550X 4GB",
+    "description": "مناسب لـ: طلاب الجامعات، التصميم والمحاسبة، البرمجة، والعمل المكتبي بكرت شاشة قوي 4GB. لابتوب Lenovo ThinkPad E580، معالج Core i5 الجيل 8، كرت شاشة منفصل AMD Radeon RX 550X 4GB، رام 8GB، تخزين 256GB SSD، شاشة 15.6 بوصة، ويندوز 11. كفالة خطية 6 شهور، معاينة 15 دقيقة قبل الدفع، وتوصيل مجاني مع شنطة وماوس هدية.",
+    "image": "https://lh3.googleusercontent.com/d/1VphlfFlXPAuSsHDV4m6o9vfMVOa7uSdG=w800",
+    "images": [
+      "https://lh3.googleusercontent.com/d/1VphlfFlXPAuSsHDV4m6o9vfMVOa7uSdG=w800",
+      "https://lh3.googleusercontent.com/d/1I4-Xgu1tLII-kdHdziBURfKQUD7ljT00=w800",
+      "https://lh3.googleusercontent.com/d/10N9hqTskFGvoPcjo9V6i0RrjttA0EMFO=w800"
+    ],
+    "tags": [
+      "جامعات",
+      "برمجة",
+      "محاسبة",
+      "تصميم"
+    ]
+  }
+];
 
     function getDriveId(url) {
       const m = (url || '').match(/\/d\/([A-Za-z0-9_-]+)/);
@@ -718,7 +1136,9 @@
       budget: 'all',
       useCase: 'all',
       sort: 'price-desc',
-      activeLaptop: null
+      activeLaptop: null,
+      activeImages: [],
+      activeImageIdx: 0
     };
 
     const productGrid = document.getElementById('productGrid');
@@ -858,10 +1278,101 @@
       return `أرغب بالاستفسار عن جهاز:\n${item.title}\nالسعر: ${item.price} دينار\nالكود: ${item.id}`;
     }
 
+    function getLiveViewerCount(laptopId) {
+      const bucket = Math.floor(Date.now() / 600000);
+      const str = String(laptopId || '') + ':' + bucket;
+      let hash = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        hash ^= str.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+      return 10 + ((hash >>> 0) % 11);
+    }
+
+    function getLaptopImages(item) {
+      const list = Array.isArray(item.images) && item.images.length ? item.images : (item.image ? [item.image] : []);
+      const seen = new Set();
+      return list.filter((u) => {
+        if (!u || seen.has(u)) return false;
+        seen.add(u);
+        return true;
+      });
+    }
+
+    function renderModalGallery() {
+      const images = state.activeImages;
+      const total = images.length;
+      if (!total) return;
+      const idx = ((state.activeImageIdx % total) + total) % total;
+      state.activeImageIdx = idx;
+      const currentUrl = images[idx];
+
+      const modalImg = document.getElementById('modalImage');
+      modalImg.dataset.errStep = '0';
+      modalImg.dataset.driveId = getDriveId(currentUrl);
+      modalImg.referrerPolicy = 'no-referrer';
+      modalImg.src = currentUrl;
+      modalImg.alt = state.activeLaptop ? state.activeLaptop.title : '';
+      modalImg.onerror = function () {
+        handleImgError(this);
+      };
+
+      const prevBtn = document.getElementById('modalPrevImg');
+      const nextBtn = document.getElementById('modalNextImg');
+      const counterEl = document.getElementById('modalImageCounter');
+      const thumbsEl = document.getElementById('modalThumbs');
+
+      if (total > 1) {
+        prevBtn.classList.remove('hidden');
+        nextBtn.classList.remove('hidden');
+        counterEl.classList.remove('hidden');
+        counterEl.textContent = `${idx + 1} / ${total}`;
+        thumbsEl.classList.remove('hidden');
+        thumbsEl.innerHTML = images
+          .map(
+            (url, i) => `
+              <button
+                type="button"
+                data-thumb-idx="${i}"
+                class="w-16 h-12 rounded-xl overflow-hidden border-2 shrink-0 bg-slate-100 transition ${
+                  i === idx ? 'border-brandOrange ring-2 ring-brandOrange/30 opacity-100' : 'border-slate-200 opacity-70 hover:opacity-100'
+                }"
+                aria-label="صورة ${i + 1}"
+              >
+                <img
+                  src="${url}"
+                  data-drive-id="${getDriveId(url)}"
+                  referrerpolicy="no-referrer"
+                  class="w-full h-full object-cover"
+                  onerror="handleImgError(this)"
+                  alt=""
+                />
+              </button>
+            `
+          )
+          .join('');
+      } else {
+        prevBtn.classList.add('hidden');
+        nextBtn.classList.add('hidden');
+        counterEl.classList.add('hidden');
+        thumbsEl.classList.add('hidden');
+        thumbsEl.innerHTML = '';
+      }
+    }
+
+    function stepModalGallery(delta) {
+      if (state.activeImages.length <= 1) return;
+      state.activeImageIdx += delta;
+      renderModalGallery();
+    }
+
     function openLaptopModal(id) {
       const item = LAPTOPS.find((l) => l.id === id);
       if (!item) return;
       state.activeLaptop = item;
+      state.activeImages = getLaptopImages(item);
+      state.activeImageIdx = 0;
+
       const inquiryMsg = buildInquiryMessage(item);
       const inquiryEl = document.getElementById('modalInquiryText');
       if (inquiryEl) inquiryEl.textContent = inquiryMsg;
@@ -874,15 +1385,10 @@
       document.getElementById('modalDesc').textContent = item.description;
       document.getElementById('modalWarranty').textContent = item.warranty;
       document.getElementById('modalGifts').textContent = item.gifts;
-      const modalImg = document.getElementById('modalImage');
-      modalImg.dataset.errStep = '0';
-      modalImg.dataset.driveId = getDriveId(item.image);
-      modalImg.referrerPolicy = 'no-referrer';
-      modalImg.src = item.image;
-      modalImg.alt = item.title;
-      modalImg.onerror = function () {
-        handleImgError(this);
-      };
+      const viewerEl = document.getElementById('modalViewerCount');
+      if (viewerEl) viewerEl.textContent = String(getLiveViewerCount(item.id));
+
+      renderModalGallery();
       productModal.classList.remove('hidden');
       trackMetaEvent('ViewContent', {
         content_type: 'product',
@@ -979,6 +1485,39 @@
 
     // Modal Listeners
     document.getElementById('closeModalBtn').addEventListener('click', closeLaptopModal);
+    document.getElementById('modalPrevImg').addEventListener('click', () => stepModalGallery(-1));
+    document.getElementById('modalNextImg').addEventListener('click', () => stepModalGallery(1));
+    document.getElementById('modalThumbs').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-thumb-idx]');
+      if (!btn) return;
+      state.activeImageIdx = Number(btn.getAttribute('data-thumb-idx')) || 0;
+      renderModalGallery();
+    });
+    let touchStartX = null;
+    const galleryStage = document.getElementById('modalGalleryStage');
+    galleryStage.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0]?.clientX ?? null;
+    }, { passive: true });
+    galleryStage.addEventListener('touchend', (e) => {
+      if (touchStartX === null) return;
+      const dx = (e.changedTouches[0]?.clientX ?? touchStartX) - touchStartX;
+      touchStartX = null;
+      if (Math.abs(dx) > 40) {
+        stepModalGallery(dx > 0 ? -1 : 1);
+      }
+    }, { passive: true });
+    document.addEventListener('keydown', (e) => {
+      if (productModal.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeLaptopModal();
+      else if (e.key === 'ArrowLeft') stepModalGallery(1);
+      else if (e.key === 'ArrowRight') stepModalGallery(-1);
+    });
+    setInterval(() => {
+      if (!productModal.classList.contains('hidden') && state.activeLaptop) {
+        const viewerEl = document.getElementById('modalViewerCount');
+        if (viewerEl) viewerEl.textContent = String(getLiveViewerCount(state.activeLaptop.id));
+      }
+    }, 30000);
     productModal.addEventListener('click', (e) => {
       if (e.target === productModal) closeLaptopModal();
     });
@@ -1162,6 +1701,7 @@
         const iAvail = idx('availability');
         const iPrice = idx('price');
         const iImg = idx('image_link');
+        const iExtraImgs = idx('additional_image_link');
         const iBrand = idx('brand');
         if (iId < 0 || iTitle < 0 || iPrice < 0) return;
 
@@ -1178,6 +1718,14 @@
           const description = (cols[iDesc] || '').trim();
           const brand = (cols[iBrand] || '').trim() || 'Laptop';
           const isTecno = id.toUpperCase().includes('TECNO') || brand.toLowerCase() === 'tecno';
+          const mainImage = normalizeDriveUrl(cols[iImg] || '');
+          const extraImages = iExtraImgs >= 0
+            ? (cols[iExtraImgs] || '')
+                .split(',')
+                .map((u) => normalizeDriveUrl(u))
+                .filter(Boolean)
+            : [];
+          const allImages = Array.from(new Set([mainImage, ...extraImages].filter(Boolean)));
           liveItems.push({
             id,
             brand,
@@ -1186,7 +1734,8 @@
             gifts: isTecno ? 'شنطة + سماعات هدية' : 'شنطة + ماوس هدية',
             title,
             description,
-            image: normalizeDriveUrl(cols[iImg] || ''),
+            image: mainImage,
+            images: allImages,
             tags: inferTags(title, description)
           });
         }
