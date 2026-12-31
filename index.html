@@ -1490,7 +1490,8 @@ function renderHomeCarouselsOnce(heroIds){
   homeStaticBuilt=true;
 }
 
-function chosenSpecs(){
+function chosenSpecs(opts){
+  const ignoreQuery=opts&&opts.ignoreQuery;
   const parts=[];
   if(state.budget)parts.push('ميزانيتي لحد '+state.budget+' دينار');
   if(state.use)parts.push('الاستخدام: '+state.use);
@@ -1501,11 +1502,11 @@ function chosenSpecs(){
   if(state.storage)parts.push('التخزين: '+(+state.storage>=1024?'1TB':state.storage+'GB'));
   if(state.screen)parts.push('الشاشة: '+(state.screen==='touch'?'لمس':state.screen+' بوصة'));
   if(state.gpu)parts.push('كرت الشاشة: '+({dedicated:'كرت منفصل',rtx:'RTX',gtx:'GTX',integrated:'كرت مدمج'}[state.gpu]||state.gpu));
-  if(state.query)parts.push('بحثي: '+state.query);
+  if(!ignoreQuery&&state.query)parts.push('بحثي: '+state.query);
   return parts;
 }
-function specsAskText(){
-  return 'يعطيكم العافية، بدي أسأل إذا هاي المواصفات متوفرة عندكم:\n'+chosenSpecs().join('\n')+'\nإذا مش متوفرة، شو أقرب بديل عندكم وبقديش؟';
+function specsAskText(opts){
+  return 'يعطيكم العافية، بدي أسأل إذا هاي المواصفات متوفرة عندكم:\n'+chosenSpecs(opts).join('\n')+'\nإذا مش متوفرة، شو أقرب بديل عندكم وبقديش؟';
 }
 function activeFilters(){
   const out=[];
@@ -1553,8 +1554,8 @@ function renderHeroSection(){
   $('heroEmpty').hidden=heroItems.length>0;
 
   if(!heroItems.length){
-    const ask=specsAskText();
-    $('heroEmptySpecs').textContent=chosenSpecs().join(' • ');
+    const ask=specsAskText({ignoreQuery:true});
+    $('heroEmptySpecs').textContent=chosenSpecs({ignoreQuery:true}).join(' • ');
     $('heroEmptyWa').href=WHATSAPP_BASE_URL+'?text='+encodeURIComponent(ask);
     $('heroShowAbove').style.display=(state.budget&&!state.above)?'':'none';
   }
@@ -1779,7 +1780,7 @@ function openDevice(id){
     <button type="button" class="btn btn-ghost" data-action="compare-modal" data-id="${esc(p.id)}">${cmp?'مضاف ✓':'قارن'}</button>
     <a class="btn btn-wa" data-contact="whatsapp" href="${WHATSAPP_BASE_URL}?text=${encodeURIComponent(waText(p))}" target="_blank" rel="noopener">واتساب</a>`;
 
-  const d=$('deviceDlg');$('deviceDlgBody').scrollTop=0;if(!d.open)d.showModal();
+  const d=$('deviceDlg'),b=$('deviceDlgBody');if(!d.open)d.showModal();b.scrollTop=0;d.scrollTop=0;requestAnimationFrame(()=>{b.scrollTop=0;d.scrollTop=0;});setTimeout(()=>{b.scrollTop=0;},40);
 }
 
 /* ===== Compare Logic ===== */
@@ -1880,7 +1881,7 @@ function openCompare(){
   const items=[...compare].map(byId).filter(Boolean);
   if(items.length<2){toast('ضيف جهازين على الأقل عشان نقارنهم');return;}
   renderCompare();
-  const d=$('compareDlg');$('compareDlgBody').scrollTop=0;if(!d.open)d.showModal();
+  const d=$('compareDlg'),b=$('compareDlgBody');if(!d.open)d.showModal();b.scrollTop=0;d.scrollTop=0;requestAnimationFrame(()=>{b.scrollTop=0;d.scrollTop=0;});
 }
 
 /* ===== Booking Modal (Exact Verbatim Webhook & Payload Keys/Order) ===== */
@@ -1896,7 +1897,7 @@ function openBooking(deviceId){
   $('bErr').textContent='';
   $('bookDone').classList.remove('show');
   updateBookingUI();
-  const d=$('bookDlg');if(!d.open)d.showModal();
+  const d=$('bookDlg'),b=d.querySelector('.dlg-body');if(!d.open)d.showModal();if(b){b.scrollTop=0;requestAnimationFrame(()=>{b.scrollTop=0;});}
 }
 function setMethod(m){
   $('bMethod').value=m;
